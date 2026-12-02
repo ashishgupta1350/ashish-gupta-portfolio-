@@ -323,7 +323,7 @@
       img.alt = trigger.querySelector("img") ? trigger.querySelector("img").alt : "";
       if (trigger.closest(".shots-wide")) img.className = "lightbox-wide";
       if (trigger.classList.contains("browser")) img.className = "lightbox-page";
-      if (trigger.classList.contains("shot-desk")) img.className = "lightbox-wide";
+      if (trigger.classList.contains("shot-desk") || trigger.closest(".proof, .proof-shot")) img.className = "lightbox-wide";
       openBox(img);
       return;
     }

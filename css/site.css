@@ -502,6 +502,10 @@ button { font: inherit; cursor: pointer; }
 .metric-mini b { font-size: clamp(1.3rem, 2.2vw, 1.7rem); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .metric-mini span { font-size: 0.8rem; color: var(--ink-2); }
 .honest { font-size: 0.8rem; color: var(--ink-3); line-height: 1.45; }
+.clip.proof { --kind: "Results"; }
+.proof-shot { display: grid; gap: 6px; padding: 0; border: 0; background: none; text-align: left; cursor: zoom-in; }
+.proof-shot img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); }
+.proof-shot span { font-size: 0.78rem; color: var(--ink-3); }
 .client-note { max-width: 70ch; margin: -8px 0 22px; color: var(--dark-ink-2); font-size: 0.95rem; }
 .client-note b { color: var(--dark-ink); font-weight: 600; }
 .clip.photo { --kind: "On site"; }
