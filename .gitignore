@@ -4,3 +4,6 @@ desktop.ini
 .DS_Store
 .vscode/
 *.zip
+
+# Raw screen captures (source for assets/apps and the walkthrough loops)
+project-notes/captures/

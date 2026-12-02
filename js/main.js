@@ -253,7 +253,57 @@
     box.addEventListener("click", function (e) { if (e.target === box) box.close(); });
     box.addEventListener("close", function () { boxBody.innerHTML = ""; });
   }
+  /* Case study popup: a carousel of videos/images next to the story */
+  function openCase(id) {
+    var tpl = document.getElementById(id);
+    if (!tpl || !box) return;
+    var node = tpl.content.firstElementChild.cloneNode(true);
+    box.classList.add("is-case");
+    openBox(node);
+    node.querySelectorAll("img[data-src]").forEach(function (img) { img.src = img.getAttribute("data-src"); });
+    node.querySelectorAll("video[data-src]").forEach(function (v) {
+      if (v.hasAttribute("data-poster")) v.poster = v.getAttribute("data-poster");
+      v.src = v.getAttribute("data-src");
+    });
+    var track = node.querySelector(".carousel-track");
+    var slides = track ? Array.prototype.slice.call(track.children) : [];
+    var dots = node.querySelector(".car-dots");
+    var count = node.querySelector(".car-count");
+    if (!track || !slides.length) return;
+    slides.forEach(function (_, i) {
+      var d = document.createElement("button");
+      d.type = "button";
+      d.setAttribute("aria-label", "Slide " + (i + 1));
+      d.addEventListener("click", function () { go(i); });
+      dots.appendChild(d);
+    });
+    function current() { return Math.round(track.scrollLeft / Math.max(track.clientWidth, 1)); }
+    function go(i) { track.scrollTo({ left: Math.max(0, Math.min(slides.length - 1, i)) * track.clientWidth, behavior: reduceMotion ? "auto" : "smooth" }); }
+    function sync() {
+      var i = current();
+      Array.prototype.forEach.call(dots.children, function (d, j) { d.classList.toggle("is-on", j === i); });
+      if (count) count.textContent = (i + 1) + " / " + slides.length;
+      slides.forEach(function (s, j) {
+        var v = s.querySelector("video");
+        if (!v) return;
+        if (j === i && !reduceMotion) v.play().catch(function () {}); else v.pause();
+      });
+    }
+    var t;
+    track.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(sync, 90); }, { passive: true });
+    node.querySelector(".car-prev").addEventListener("click", function () { go(current() - 1); });
+    node.querySelector(".car-next").addEventListener("click", function () { go(current() + 1); });
+    node.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") go(current() + 1);
+      if (e.key === "ArrowLeft") go(current() - 1);
+    });
+    sync();
+  }
+  if (box) box.addEventListener("close", function () { box.classList.remove("is-case"); });
+
   document.addEventListener("click", function (e) {
+    var caseBtn = e.target.closest("[data-case]");
+    if (caseBtn) { openCase(caseBtn.getAttribute("data-case")); return; }
     /* YouTube: swap the thumbnail for the player only when clicked */
     var film = e.target.closest("[data-yt]");
     if (film) {
@@ -273,14 +323,16 @@
       img.alt = trigger.querySelector("img") ? trigger.querySelector("img").alt : "";
       if (trigger.closest(".shots-wide")) img.className = "lightbox-wide";
       if (trigger.classList.contains("browser")) img.className = "lightbox-page";
+      if (trigger.classList.contains("shot-desk")) img.className = "lightbox-wide";
       openBox(img);
       return;
     }
-    var clip = e.target.closest(".clip");
+    var clip = e.target.closest(".clip, .device");
     if (clip && clip.querySelector("video")) {
       var src = clip.querySelector("video").getAttribute("data-src");
       var v = document.createElement("video");
       v.src = src; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.controls = true;
+      if (clip.classList.contains("device-desk") || clip.classList.contains("story")) v.className = "lightbox-wide";
       openBox(v);
     }
   });
