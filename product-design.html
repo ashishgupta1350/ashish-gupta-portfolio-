@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="css/site.css?v=17">
+  <link rel="stylesheet" href="css/site.css?v=18">
 </head>
 <body>
   <header class="site-header">
@@ -35,18 +35,29 @@
     <section class="page-hero">
       <div class="hero-mesh" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="container">
-        <a class="crumb reveal" href="index.html"><span aria-hidden="true">‹</span> Portfolio</a>
-        <p class="eyebrow reveal">Product design</p>
-        <h1 class="reveal">From a rough brief <span class="grad">to a working app.</span></h1>
-        <p class="lead reveal">I lead product on SUPA, ONE Group's AI office. I sit with the team that has the problem, write the PRD, design every screen and build a working app with Claude Code and Codex. At home, I build apps for myself.</p>
-        <nav class="pill-index reveal" aria-label="Apps">
-          <a href="#studio">SUPA Studio</a>
-          <a href="#leads">SUPA Leads</a>
-          <a href="#purchase">SUPA Purchase</a>
-          <a href="#onboarding">SUPA onboarding</a>
-          <a href="#tradedesk">TradeDesk</a>
-          <a href="#personal">My own apps</a>
-        </nav>
+        <div class="re-hero">
+          <div class="re-hero-copy">
+            <a class="crumb reveal" href="index.html"><span aria-hidden="true">‹</span> Portfolio</a>
+            <p class="eyebrow reveal">Product design</p>
+            <h1 class="reveal">From a rough brief <span class="grad">to a working app.</span></h1>
+            <p class="lead reveal">I lead product on SUPA, ONE Group's AI office. I sit with the team that has the problem, write the PRD, design every screen and build a working app with Claude Code and Codex. At home, I build apps for myself.</p>
+            <nav class="pill-index reveal" aria-label="Apps">
+              <a href="#studio">SUPA Studio</a>
+              <a href="#leads">SUPA Leads</a>
+              <a href="#purchase">SUPA Purchase</a>
+              <a href="#onboarding">SUPA onboarding</a>
+              <a href="#tradedesk">TradeDesk</a>
+              <a href="#personal">My own apps</a>
+            </nav>
+          </div>
+          <!-- Collage: four apps, each tile plays its walkthrough and opens the app's page -->
+          <div class="re-collage app-collage reveal" aria-label="Four of the apps">
+            <a class="re-tile" href="apps/studio.html"><video muted loop playsinline preload="none" data-poster="assets/ui/pd-studio-phone.webp" data-src="assets/ui/pd-studio-phone.mp4"></video><span>SUPA Studio</span></a>
+            <a class="re-tile" href="apps/leads.html"><video muted loop playsinline preload="none" data-poster="assets/ui/pd-leads-phone.webp" data-src="assets/ui/pd-leads-phone.mp4"></video><span>SUPA Leads</span></a>
+            <a class="re-tile" href="apps/purchase.html"><video muted loop playsinline preload="none" data-poster="assets/ui/pd-purchase-phone.webp" data-src="assets/ui/pd-purchase-phone.mp4"></video><span>SUPA Purchase</span></a>
+            <a class="re-tile" href="apps/whisperash.html"><video muted loop playsinline preload="none" data-poster="assets/ui/pd-whisperash.webp" data-src="assets/ui/pd-whisperash.mp4"></video><span>WhisperAsh</span></a>
+          </div>
+        </div>
         <ul class="stats glass reveal">
           <li><b>4</b><span>apps for ONE Group</span></li>
           <li><b>1</b><span>app for a trading business</span></li>
