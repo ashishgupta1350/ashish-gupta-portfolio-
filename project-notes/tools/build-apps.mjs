@@ -89,11 +89,15 @@ function page(app, i) {
     <div class="container header-inner">
       <a class="logo" href="../index.html">Ashish Gupta</a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span></button>
-      <nav id="site-nav" class="site-nav">
-        <a href="../index.html#work">All work</a>
-        <a href="../product-design.html" aria-current="page">Product Design</a>
-        <a href="../real-estate.html">Real Estate</a>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <a href="#top">Overview</a>
         <a href="#features">Features</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <div class="nav-pages" aria-label="Pages">
+          <a class="nav-page" href="../index.html">Home</a>
+          <a class="nav-page" href="../product-design.html" aria-current="page">Product Design</a>
+          <a class="nav-page" href="../real-estate.html">Real Estate</a>
+        </div>
         <a class="nav-cta" href="#contact">Let's talk</a>
       </nav>
     </div>

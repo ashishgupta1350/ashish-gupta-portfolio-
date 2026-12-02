@@ -1,7 +1,7 @@
 // Copy and screens for every app page. Rebuild with: node project-notes/tools/build-apps.mjs
 // Media: t = "desk" (browser frame), "phone" (black bezel), "framed" (capture already has its phone frame).
 // src is under assets/; video is an assets/ path without extension (needs .mp4 + .webp).
-export const CSS_V = 16;
+export const CSS_V = 17;
 export const JS_V = 11;
 
 const W = { proto: "st-proto", live: "st-live" };

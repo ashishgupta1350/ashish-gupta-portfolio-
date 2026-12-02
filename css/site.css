@@ -413,7 +413,18 @@ button { font: inherit; cursor: pointer; }
 /* ==========================================================================
    Sub-pages: Product Design and Real Estate
    ========================================================================== */
-.site-nav a[aria-current="page"] { opacity: 1; font-weight: 600; }
+/* Nav: section links on this page are plain text; links to other pages sit after a divider as pills with an arrow */
+.nav-sep { width: 1px; height: 18px; background: rgba(0, 0, 0, 0.14); margin: 0 -10px; }
+.site-nav .nav-page {
+  display: inline-flex; align-items: center; gap: 4px; padding: 5px 12px; border-radius: 999px;
+  background: rgba(0, 0, 0, 0.045); border: 1px solid rgba(0, 0, 0, 0.06); opacity: 1; font-weight: 500;
+  transition: background 0.2s, border-color 0.2s;
+}
+.site-nav .nav-page::after { content: "›"; font-size: 1.05em; line-height: 1; opacity: 0.55; transform: translateY(-1px); }
+.site-nav .nav-page:hover { background: rgba(0, 0, 0, 0.08); }
+.site-nav .nav-page[aria-current="page"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.site-nav .nav-page[aria-current="page"]::after { content: none; }
+.nav-pages { display: flex; align-items: center; gap: 8px; }
 .page-hero { position: relative; padding: 132px 0 64px; overflow: hidden; isolation: isolate; }
 .page-hero h1 { font-size: clamp(2.6rem, 6.2vw, 4.8rem); margin-bottom: 20px; max-width: 16ch; }
 .page-hero .lead { max-width: 46ch; margin-left: 0; margin-right: 0; }
@@ -632,9 +643,8 @@ button { font: inherit; cursor: pointer; }
   .feature:nth-child(even) .feature-text { order: 0; }
 }
 
-/* Mobile */
-@media (max-width: 720px) {
-  body { font-size: 16px; }
+/* Menu button instead of the full nav below 1080px, so links never wrap */
+@media (max-width: 1080px) {
   .nav-toggle {
     display: grid; gap: 6px; place-content: center; width: 40px; height: 40px;
     background: none; border: 0; padding: 0;
@@ -645,13 +655,21 @@ button { font: inherit; cursor: pointer; }
   .site-nav {
     position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
     padding: 8px max(22px, env(safe-area-inset-left, 0px)) 18px;
-    background: rgba(245, 245, 247, 0.94); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: 0 24px 40px rgba(0, 0, 0, 0.08);
     border-bottom: 1px solid var(--line);
     opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity 0.3s, transform 0.3s var(--ease);
   }
   .site-nav.is-open { opacity: 1; transform: none; pointer-events: auto; }
   .site-nav a { font-size: 1.3rem; font-weight: 600; padding: 12px 0; opacity: 1; }
   .site-nav .nav-cta { background: none; color: var(--blue); padding: 12px 0; }
+  .nav-sep { width: 100%; height: 1px; margin: 8px 0 4px; }
+  .nav-pages { flex-direction: column; align-items: stretch; gap: 8px; padding: 6px 0; }
+  .site-nav .nav-page { justify-content: space-between; padding: 12px 16px; border-radius: 14px; font-size: 1.15rem; }
+}
+
+/* Mobile */
+@media (max-width: 720px) {
+  body { font-size: 16px; }
 
   .hero { padding: 104px 0 56px; }
   .chip { font-size: 0.7rem; padding: 9px 12px; border-radius: 14px; }
