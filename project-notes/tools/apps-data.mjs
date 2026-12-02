@@ -160,6 +160,7 @@ export const apps = [
   },
   {
     slug: "redframe",
+    download: { url: "https://drive.google.com/file/d/1qYV2kUSsM_wtvwnEk_4xKIxRY31ueiyz/view", note: "Android APK, 87 MB. Opens on Google Drive; tap Download." },
     name: "RedFrame",
     eyebrow: "Personal app · Android",
     meta: "RedFrame: a YouTube app for Android built on the open-source NewTube / SmartTube project, with like and dislike counts on the home feed.",
@@ -177,6 +178,7 @@ export const apps = [
   },
   {
     slug: "passdrawer",
+    download: { url: "https://drive.google.com/file/d/1zIUnc9ChCbHZsL-z2L5bBkjc33W3WOOh/view", note: "Android 11+ APK, 2 MB. The vault works on its own; sync only works with my account." },
     name: "PassDrawer",
     eyebrow: "Personal app · Android + Windows",
     meta: "PassDrawer: a personal password manager for Android and Windows with end-to-end encrypted sync.",
@@ -217,6 +219,7 @@ export const apps = [
   },
   {
     slug: "storage",
+    download: { url: "https://drive.google.com/file/d/1T0BpIDjaYuMpz8moCpPhaJJgQhhMrhZ-/view", note: "Android APK, 8 MB. Opens on Google Drive; tap Download, then allow installs from your browser." },
     name: "Storage Analyzer",
     eyebrow: "Personal app · Android",
     meta: "Storage Analyzer: an Android app that shows what's filling the phone and clears space safely, all on the device.",
